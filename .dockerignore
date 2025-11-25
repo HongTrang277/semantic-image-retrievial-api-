@@ -1,0 +1,25 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.cache
+**/*.log
+**/.git
+**/.mypy_cache
+**/.pytest_cache
+
+data/
+temp/
+**/.env*
+
+# Exclude development files
+__vector_db/
+__tmp/
+venv/
+*.tar
+*.tar.gz
+deployment/vectors_data/
+
+# Exclude test files (optional - uncomment if you don't want tests in image)
+# test_*.py
+# *test.py

@@ -1,0 +1,18 @@
+# Document: https://docs.astral.sh/ruff/tutorial/#configuration
+# Support Python 3.10+.
+target-version = "py310"
+# Set the maximum line length to 88.
+line-length = 88
+
+[lint]
+# Add the `line-too-long` rule to the enforced rule set.
+extend-select = ["E501"]
+ignore = ["E203"]
+
+[lint.isort]
+# Use a single line after each import block.
+lines-after-imports = 2
+
+[format]
+# Use single quotes for non-triple-quoted strings.
+quote-style = "double"

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api:
+    image: semantic-image-retrieval-api:latest
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: semantic-image-retrieval-api
+    ports:
+      - "8386:8386"
+    environment:
+      - MODEL_NAME=google/siglip-base-patch16-224
+      - DEVICE=cpu
+      - VECTOR_DB_PATH=__vector_db
+      - HOST=0.0.0.0
+      - PORT=8386
+      - MAX_IMAGE_SIZE_MB=10
+    volumes:
+      - ../app:/app/app
+      - ../__vector_db:/app/__vector_db
+    restart: unless-stopped
+
